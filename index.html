@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purnima Neupane | ML &amp; Low-Resource AI Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg-color: #fbf8f4;
+      --bg-glow-1: rgba(217, 146, 134, 0.16);
+      --bg-glow-2: rgba(74, 124, 118, 0.10);
+      --nav-bg: rgba(251, 248, 244, 0.85);
+      --card-bg: #ffffff;
+      --card-subtle: #f6f1eb;
+      --text-primary: #221e22;
+      --text-secondary: #5c565c;
+      --accent: #8e3f4d;
+      --accent-hover: #732f3b;
+      --accent-soft: #f9ecee;
+      --accent-border: #e5c6cc;
+      --teal: #2e6660;
+      --teal-soft: #eaf3f1;
+      --teal-border: #c5deda;
+      --border: #e8dfd6;
+      --shadow-sm: 0 2px 10px rgba(46, 30, 34, 0.04);
+      --shadow-md: 0 10px 28px rgba(46, 30, 34, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #161417;
+      --bg-glow-1: rgba(185, 92, 108, 0.14);
+      --bg-glow-2: rgba(72, 140, 132, 0.10);
+      --nav-bg: rgba(22, 20, 23, 0.85);
+      --card-bg: #201d21;
+      --card-subtle: #282429;
+      --text-primary: #f5eff2;
+      --text-secondary: #b9aeb5;
+      --accent: #df8291;
+      --accent-hover: #eca0ac;
+      --accent-soft: rgba(223, 130, 145, 0.14);
+      --accent-border: rgba(223, 130, 145, 0.3);
+      --teal: #6fc2b8;
+      --teal-soft: rgba(111, 194, 184, 0.12);
+      --teal-border: rgba(111, 194, 184, 0.28);
+      --border: #322c33;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-color);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-glow-1) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, var(--bg-glow-2) 0%, transparent 38%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.65;
+      font-size: 0.96rem;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    h1,
+    h2,
+    h3,
+    .brand-mark {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+    }
+
+    /* Sticky Glass Navbar */
+    .site-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      margin-right: auto;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a,
+    .nav-cv-btn {
+      padding: 6px 12px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active,
+    .nav-cv-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      margin-left: 4px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: rotate(12deg);
+    }
+
+    /* Hero Card */
+    .hero-card {
+      margin-top: 28px;
+      margin-bottom: 44px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 176px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .profile-photo-wrap {
+      width: 176px;
+      height: 176px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid var(--card-bg);
+      box-shadow: 0 0 0 1px var(--accent-border), 0 12px 24px rgba(142, 63, 77, 0.14);
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 280ms ease;
+    }
+
+    .hero-card:hover .profile-photo {
+      transform: scale(1.03);
+    }
+
+    .profile-photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .profile-photo-fallback span {
+      font-family: 'Fraunces', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(0.82);
+      }
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .location {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      margin-top: 2px;
+    }
+
+    .profile-intro {
+      margin-top: 14px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 64ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-subtle);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .pill-btn.primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 46px;
+      scroll-margin-top: 84px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .section-kicker {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .filter-pill:hover:not([aria-pressed="true"]) {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-border);
+    }
+
+    .research-item[hidden] {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .area-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal);
+    }
+
+    .status-pill.completed {
+      background: var(--card-subtle);
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .card h3,
+    .card h4 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .meta-line {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .action-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Experience Timeline */
+    .experience-duration {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .experience-company-heading,
+    .timeline-role-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .date-text {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .experience-timeline {
+      position: relative;
+      margin: 16px 0 0 6px;
+      padding-left: 24px;
+    }
+
+    .experience-timeline::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 4px;
+      width: 2px;
+      background: var(--accent-border);
+    }
+
+    .timeline-entry {
+      position: relative;
+    }
+
+    .timeline-entry::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: -25px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 2.5px solid var(--accent);
+    }
+
+    .exp-bullets {
+      margin-top: 10px;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .exp-bullets li {
+      margin-bottom: 6px;
+    }
+
+    .exp-bullets strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Shared Card Descriptions & Chips */
+    .project-desc {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    /* Education */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .edu-grid .card {
+      margin-bottom: 0;
+    }
+
+    .honours-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Skills Bento */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .skills-grid .card {
+      margin-bottom: 0;
+    }
+
+    .skills-grid h4 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    /* Leadership & Certifications Split */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .two-col-grid .card {
+      margin-bottom: 0;
+    }
+
+    .plain-list {
+      margin-top: 10px;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.91rem;
+    }
+
+    .plain-list li {
+      margin-bottom: 5px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px;
+      padding: 28px 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .footer h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .footer p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 14px;
+    }
+
+    .copyright {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 10px;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-border);
+      background: var(--card-bg);
+      color: var(--accent);
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 200ms ease, transform 200ms ease, background-color 150ms ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* CV Modal */
+    .cv-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(20, 16, 20, 0.65);
+      backdrop-filter: blur(4px);
+    }
+
+    .cv-modal.open {
+      display: flex;
+    }
+
+    .cv-modal-dialog {
+      width: min(900px, 100%);
+      height: min(88vh, 840px);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .cv-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card-subtle);
+    }
+
+    .cv-modal-header h3 {
+      font-size: 1.08rem;
+      color: var(--text-primary);
+    }
+
+    .cv-modal-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cv-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cv-modal-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cv-modal-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-color);
+    }
+
+    .cv-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      flex: 1;
+    }
+
+    .cv-missing {
+      padding: 36px 24px;
+      text-align: center;
+      margin: auto;
+      max-width: 480px;
+    }
+
+    .cv-missing h4 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .cv-missing p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .cv-missing code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+
+    /* Focus visibility */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 700px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+        gap: 18px;
+      }
+
+      .profile-photo-wrap {
+        width: 120px;
+        height: 120px;
+      }
+
+      .site-nav {
+        padding: 10px 16px;
+      }
+
+      .container {
+        padding: 0 16px 48px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .pulse-dot {
+        animation: none;
+      }
+
+      .card,
+      .pill-btn,
+      .filter-pill,
+      .profile-photo,
+      .back-to-top {
+        transition: none;
+      }
+
+      .card:hover,
+      .pill-btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site-nav-wrap">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand-mark" href="#top" aria-label="Back to top">
+        purnima<span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <div class="nav-links">
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#leadership">Leadership</a>
+        <button class="nav-cv-btn" type="button" data-open-cv>CV</button>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode"
+        title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+
+  <div class="container" id="top">
+    <header class="hero-card">
+      <div class="profile-photo-wrap">
+        <img class="profile-photo" src="profile.jpg" alt="Purnima Neupane"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="profile-photo-fallback" aria-hidden="true">
+          <span>PN</span>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          ML Research Intern @ Diyo AI
+        </div>
+        <h1>Purnima Neupane</h1>
+        <p class="subtitle">Low-Resource AI, Speech &amp; NLP Researcher</p>
+        <p class="location">Butwal / Rupandehi, Nepal</p>
+        <p class="profile-intro">
+          BSc (Hons) Computer Systems Engineering scholar (First Class Honours) at the University of Sunderland via ISMT
+          College, Butwal. I build low-resource Automatic Speech Recognition (ASR) datasets for Gurung, Devanagari
+          grammatical error correction systems, and end-to-end ML &amp; web applications.
+        </p>
+        <div class="hero-actions">
+          <a class="pill-btn primary" href="mailto:purnimaneupane6@gmail.com">Email Me</a>
+          <button class="pill-btn" type="button" data-open-cv>View CV</button>
+          <a class="pill-btn" href="https://www.linkedin.com/in/purnima-neupane-98534337a/" target="_blank"
+            rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="pill-btn" href="https://github.com/purnima-neupane123" target="_blank"
+            rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" id="research">
+      <div class="section-header">
+        <h2>Research Experience</h2>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter research by area">
+        <button class="filter-pill" type="button" data-research-filter="all" aria-pressed="true">All (3)</button>
+        <button class="filter-pill" type="button" data-research-filter="speech" aria-pressed="false">Speech AI
+          (1)</button>
+        <button class="filter-pill" type="button" data-research-filter="nlp" aria-pressed="false">NLP &amp; GEC
+          (1)</button>
+        <button class="filter-pill" type="button" data-research-filter="rag" aria-pressed="false">RAG &amp; LLMs
+          (1)</button>
+      </div>
+
+      <article class="card research-item" data-category="speech">
+        <div class="card-top">
+          <span class="area-tag">Speech AI</span>
+          <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span>Ongoing</span>
+        </div>
+        <h3>Building a Gurung Speech Corpus and Evaluating Language Models for Automatic Speech Transcription</h3>
+        <p class="meta-line">Purnima Neupane</p>
+      </article>
+
+      <article class="card research-item" data-category="nlp">
+        <div class="card-top">
+          <span class="area-tag">Natural Language Processing</span>
+          <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span>Ongoing</span>
+        </div>
+        <h3>Post-Processing Grammatical Error Correction for Low-Resource Devanagari Script: A Dedicated Benchmark and
+          Multi-Platform AI Proofreading System</h3>
+        <p class="meta-line">Purnima Neupane</p>
+      </article>
+
+      <article class="card research-item" data-category="rag">
+        <div class="card-top">
+          <span class="area-tag">RAG &amp; Large Language Models</span>
+          <span class="status-pill completed">Completed</span>
+        </div>
+        <h3>A Systematic Comparison Review of Retrieval-Augmented Generation Paradigms for Large Language Models</h3>
+        <p class="meta-line">Purnima Neupane</p>
+        <a class="action-link" href="https://doi.org/10.5281/ZENODO.22791555" target="_blank" rel="noopener noreferrer">
+          View paper (DOI: 10.5281/ZENODO.22791555) ↗
+        </a>
+      </article>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-header">
+        <h2>Professional Experience</h2>
+        <span class="experience-duration" data-experience-duration></span>
+      </div>
+
+      <article class="card">
+        <div class="experience-company-heading">
+          <h3>Diyo AI</h3>
+          <span class="date-text">July 2026 – Present</span>
+        </div>
+        <div class="experience-timeline">
+          <div class="timeline-entry" data-experience-start="2026-07">
+            <div class="timeline-role-heading">
+              <h4>ML Research Intern</h4>
+              <span class="date-text">July 2026 – Present</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Contributed to data collection, feasibility research, model development, and benchmarking for a
+                dedicated <strong>Nepali GEC</strong> system progressing from research to <strong>cross-platform
+                  deployment</strong> (web, mobile, and browser extension).</li>
+              <li>Developed recording scripts and facilitated native Gurung speaker sessions to collect <strong>10+
+                  hours of speech data</strong>, creating ground-truth transcripts and evaluating LLM/SLM transcription
+                accuracy.</li>
+              <li>Performed audio noise reduction, enhancement, and supervised audio annotation/labeling across diverse
+                speech datasets.</li>
+              <li>Executed data cleaning, integrity validation, and preprocessing pipelines to ensure high-quality
+                datasets and model generalization.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="education">
+      <div class="section-header">
+        <h2>Education</h2>
+      </div>
+      <div class="edu-grid">
+        <article class="card">
+          <div class="card-top">
+            <span class="honours-badge">First Class Honours</span>
+            <span class="date-text">2024 – 2027</span>
+          </div>
+          <h3>BSc (Hons) Computer Systems Engineering</h3>
+          <p class="meta-line">University of Sunderland (ISMT College, Butwal)</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-header">
+        <h2>Technical Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <article class="card">
+          <h4>Machine Learning &amp; Data</h4>
+          <div class="chip-row">
+            <span class="chip">EDA</span>
+            <span class="chip">Data Cleaning</span>
+            <span class="chip">SMOTE</span>
+            <span class="chip">Accuracy / F1 / ROC-AUC</span>
+            <span class="chip">Data Integrity Validation</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h4>NLP &amp; Generative AI</h4>
+          <div class="chip-row">
+            <span class="chip">NLP</span>
+            <span class="chip">Intent Recognition</span>
+            <span class="chip">Dialog Management</span>
+            <span class="chip">TensorFlow</span>
+            <span class="chip">NLTK</span>
+            <span class="chip">Prompt Refinement</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h4>Computer Vision &amp; Audio</h4>
+          <div class="chip-row">
+            <span class="chip">OpenCV</span>
+            <span class="chip">Image Processing</span>
+            <span class="chip">Audio Noise Reduction</span>
+            <span class="chip">Speech Annotation</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h4>Programming &amp; Tools</h4>
+          <div class="chip-row">
+            <span class="chip">Python</span>
+            <span class="chip">Pandas &amp; NumPy</span>
+            <span class="chip">Scikit-learn</span>
+            <span class="chip">Jupyter Notebook</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">Git &amp; GitHub</span>
+            <span class="chip">Java</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h4>Data Workflow &amp; Systems</h4>
+          <div class="chip-row">
+            <span class="chip">Dataset Curation</span>
+            <span class="chip">Notebook Pipelines</span>
+            <span class="chip">Model Benchmarking</span>
+            <span class="chip">Analytical Troubleshooting</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h4>Web Development</h4>
+          <div class="chip-row">
+            <span class="chip">JavaScript</span>
+            <span class="chip">HTML &amp; CSS</span>
+            <span class="chip">EJS</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">PHP</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="leadership">
+      <div class="section-header">
+        <h2>Leadership</h2>
+      </div>
+      <article class="card">
+        <div class="card-top">
+          <span class="area-tag">Community Leadership</span>
+          <span class="date-text">2022 – Present</span>
+        </div>
+        <h3>Board Member — Namaste Nepal</h3>
+        <p class="project-desc">
+          Lead community development initiatives and collaborative planning while advocating for women's empowerment in
+          technology and inclusive learning spaces.
+        </p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <h3>Let's Connect</h3>
+      <p>Open to collaborations in Low-Resource Speech AI, NLP, and ML engineering.</p>
+      <div class="footer-links">
+        <a class="pill-btn primary" href="mailto:purnimaneupane6@gmail.com">purnimaneupane6@gmail.com</a>
+        <a class="pill-btn" href="https://www.linkedin.com/in/purnima-neupane-98534337a/" target="_blank"
+          rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="pill-btn" href="https://github.com/purnima-neupane123" target="_blank"
+          rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+      <p class="copyright">&copy; 2026 Purnima Neupane</p>
+    </footer>
+  </div>
+
+  <div class="cv-modal" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div class="cv-modal-dialog">
+      <div class="cv-modal-header">
+        <h3 id="cv-modal-title">Curriculum Vitae — Purnima Neupane</h3>
+        <div class="cv-modal-actions">
+          <a class="pill-btn" id="cv-open-tab" href="purnimaCV.pdf" target="_blank" rel="noopener noreferrer">Open in
+            New Tab ↗</a>
+          <a class="pill-btn primary" id="cv-download-btn" href="purnimaCV.pdf"
+            download="Purnima_Neupane_CV.pdf">Download CV ↓</a>
+          <button class="cv-modal-close" id="cv-modal-close" type="button"
+            aria-label="Close CV preview">&times;</button>
+        </div>
+      </div>
+      <div class="cv-modal-body" id="cv-modal-body"></div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+  <script>
+    // Theme toggle (light/dark)
+    const themeToggle = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    if (savedTheme === "dark") {
+      root.setAttribute("data-theme", "dark");
+      themeToggle.textContent = "☀️";
+    }
+    themeToggle.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        root.removeAttribute("data-theme");
+        localStorage.setItem("portfolio-theme", "light");
+        themeToggle.textContent = "🌙";
+      } else {
+        root.setAttribute("data-theme", "dark");
+        localStorage.setItem("portfolio-theme", "dark");
+        themeToggle.textContent = "☀️";
+      }
+    });
+
+    // Research filter
+    const researchButtons = document.querySelectorAll("[data-research-filter]");
+    const researchItems = document.querySelectorAll(".research-item");
+    researchButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.researchFilter;
+        researchButtons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn === button)));
+        researchItems.forEach((item) => {
+          item.hidden = selected !== "all" && item.dataset.category !== selected;
+        });
+      });
+    });
+
+    // CV viewer modal (opens inline with download option)
+    const cvModal = document.getElementById("cv-modal");
+    const cvModalBody = document.getElementById("cv-modal-body");
+    const cvOpenTab = document.getElementById("cv-open-tab");
+    const cvDownloadBtn = document.getElementById("cv-download-btn");
+    const cvCloseBtn = document.getElementById("cv-modal-close");
+    const cvTriggers = document.querySelectorAll("[data-open-cv]");
+    const cvFile = "purnimaCV.pdf";
+
+    const openCvModal = async () => {
+      cvModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      cvModalBody.innerHTML = "";
+
+      let pdfAvailable = window.location.protocol === "file:";
+      if (!pdfAvailable) {
+        try {
+          const res = await fetch(cvFile, { method: "HEAD" });
+          pdfAvailable = res.ok;
+        } catch {
+          pdfAvailable = false;
+        }
+      }
+
+      cvOpenTab.hidden = !pdfAvailable;
+      cvDownloadBtn.hidden = !pdfAvailable;
+
+      if (pdfAvailable) {
+        const frame = document.createElement("iframe");
+        frame.className = "cv-frame";
+        frame.src = cvFile;
+        frame.title = "Purnima Neupane CV";
+        cvModalBody.appendChild(frame);
+      } else {
+        cvModalBody.innerHTML = `
+          <div class="cv-missing">
+            <h4>Add your CV PDF to preview it here</h4>
+            <p>
+              Save your CV file as <code>purnimaCV.pdf</code> inside your portfolio folder so clicking <strong>CV</strong> opens it right here with <strong>Open in New Tab</strong> and <strong>Download CV</strong> options.
+            </p>
+          </div>
+        `;
+      }
+    };
+
+    const closeCvModal = () => {
+      cvModal.classList.remove("open");
+      document.body.style.overflow = "";
+    };
+
+    cvTriggers.forEach((trigger) => trigger.addEventListener("click", openCvModal));
+    cvCloseBtn.addEventListener("click", closeCvModal);
+    cvModal.addEventListener("click", (e) => {
+      if (e.target === cvModal) closeCvModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && cvModal.classList.contains("open")) closeCvModal();
+    });
+
+    // Experience duration badge
+    const experienceDuration = document.querySelector("[data-experience-duration]");
+    const currentMonth = new Date().getFullYear() * 12 + new Date().getMonth();
+    const totalExperienceMonths = [...document.querySelectorAll("[data-experience-start]")]
+      .reduce((total, entry) => {
+        const [startYear, startMonth] = entry.dataset.experienceStart.split("-").map(Number);
+        const endParts = entry.dataset.experienceEnd?.split("-").map(Number);
+        const endMonth = endParts ? endParts[0] * 12 + endParts[1] - 1 : currentMonth;
+        return total + Math.max(0, endMonth - (startYear * 12 + startMonth - 1));
+      }, 0);
+    const years = Math.floor(totalExperienceMonths / 12);
+    experienceDuration.textContent = years > 0
+      ? `${years} ${years === 1 ? "year" : "years"} of experience`
+      : `${Math.max(1, totalExperienceMonths)} months of experience`;
+
+    // Active nav highlight & back-to-top visibility
+    const navLinks = [...document.querySelectorAll(".nav-links a[href^='#']")];
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+    const backToTop = document.getElementById("back-to-top");
+
+    const updateScrollUI = () => {
+      backToTop.classList.toggle("visible", window.scrollY > 360);
+      const scrollPos = window.scrollY + 130;
+      let activeId = "";
+      for (const sec of sections) {
+        if (sec.offsetTop <= scrollPos) activeId = sec.id;
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${activeId}`);
+      });
+    };
+
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+
+</html>
